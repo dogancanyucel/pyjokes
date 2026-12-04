@@ -306,8 +306,21 @@ chuck = [
     "Q: What is Chuck Norris's favorite Javascript framework? A: Knockout.js.",
 ]
 
+# Custom category added in fork dogancanyucel/pyjokes (branch feature/student-jokes)
+student = [
+    "My thesis has three parts: the code that works, the code that compiles, and the code I describe in the presentation.",
+    "The deadline is Sunday 23:59. My productivity starts on Sunday at 23:00.",
+    "A student's favourite Git command: git commit -m 'final_final_v3_really_final'.",
+    "I asked if the exam is open-book. The lecturer said yes, but the book is written in binary.",
+    "Group project roles: one writes the code, one writes the report, and two discover Git the night before submission.",
+    "My code works and I don't know why. My exam answer is wrong and I don't know why. Perfect balance.",
+    "Wireshark taught me two things: HTTP is plain text, and so are my excuses for missing the lab.",
+    "Why did the student's RAG system pass the exam? It only answered from the lecture notes.",
+]
+
 jokes_en = {
     "neutral": neutral,
     "chuck": chuck,
-    "all": neutral + chuck,
+    "student": student,
+    "all": neutral + chuck + student,
 }

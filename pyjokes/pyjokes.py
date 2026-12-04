@@ -1,5 +1,6 @@
 import random
-from typing import Any, Generator, Literal, get_args
+from datetime import date
+from typing import Any, Generator, Literal, Optional, get_args
 
 from .jokes_cs import jokes_cs
 from .jokes_de import jokes_de
@@ -39,7 +40,7 @@ all_jokes = {
 LANGUAGES = Literal[
     "cs", "de", "en", "es", "eu", "fr", "gl", "hu", "it", "lt", "pl", "ru", "sv", "tr"
 ]
-CATEGORIES = Literal["neutral", "chuck", "all"]
+CATEGORIES = Literal["neutral", "chuck", "student", "all"]
 
 LANGUAGE_VALUES = set(get_args(LANGUAGES))
 CATEGORY_VALUES = set(get_args(CATEGORIES))
@@ -66,6 +67,18 @@ def get_joke(language: LANGUAGES = "en", category: CATEGORIES = "neutral") -> st
     """
     jokes = get_jokes(language, category)
     return random.choice(jokes)
+
+
+def get_joke_of_the_day(
+    language: LANGUAGES = "en", category: CATEGORIES = "neutral", day: Optional[date] = None
+) -> str:
+    """
+    Get the joke of the day: the same joke for the whole calendar day, a different one tomorrow.
+    Deterministic (no random number generator), so every user sees the same daily joke.
+    """
+    jokes = get_jokes(language, category)
+    day = day or date.today()
+    return jokes[day.toordinal() % len(jokes)]
 
 
 def forever(

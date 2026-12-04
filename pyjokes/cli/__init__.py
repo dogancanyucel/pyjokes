@@ -11,7 +11,7 @@ def create_argparser():
         "-c",
         "--category",
         dest="category",
-        choices=["neutral", "chuck", "all"],
+        choices=["neutral", "chuck", "student", "all"],
         default="neutral",
         help="Joke category.",
     )
@@ -33,11 +33,19 @@ def create_argparser():
             "pl",
             "cs",
             "ru",
-            "se",
+            "sv",
             "tr",
         ],
         default="en",
         help="Joke language.",
+    )
+
+    parser.add_argument(
+        "-d",
+        "--daily",
+        dest="daily",
+        action="store_true",
+        help="Show the joke of the day instead of a random joke.",
     )
 
     return parser
@@ -54,7 +62,8 @@ def main():
         exit(-1)
 
     try:
-        joke = pyjokes.get_joke(language=args.language, category=args.category)
+        get = pyjokes.get_joke_of_the_day if args.daily else pyjokes.get_joke
+        joke = get(language=args.language, category=args.category)
     except pyjokes.LanguageNotFoundError:
         print("No such language %s" % args.language)
         exit(-1)
